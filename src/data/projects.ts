@@ -46,7 +46,7 @@ One of the most rewarding parts of this journey was working together as a team, 
       'Node-RED'
     ],
     liveUrl: null,
-    githubUrl: null,
+    githubUrl: 'https://github.com/Janith-Navoda/Greenpulse',
     featured: true,
   },
   {
