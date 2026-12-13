@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import emailjs from '@emailjs/browser'
 
 interface ContactFormProps {
   onClose: () => void
@@ -14,9 +13,7 @@ interface FormState {
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error'
 
-const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string
-const PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string
+const ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT as string
 
 export default function ContactForm({ onClose }: ContactFormProps) {
   const [form, setForm] = useState<FormState>({ name: '', email: '', message: '' })
@@ -31,17 +28,21 @@ export default function ContactForm({ onClose }: ContactFormProps) {
     setStatus('sending')
 
     try {
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name:    form.name,
-          from_email:   form.email,
-          message:      form.message,
-        },
-        PUBLIC_KEY,
-      )
-      setStatus('sent')
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      })
+
+      if (res.ok) {
+        setStatus('sent')
+      } else {
+        setStatus('error')
+      }
     } catch {
       setStatus('error')
     }
