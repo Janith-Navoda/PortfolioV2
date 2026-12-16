@@ -20,9 +20,6 @@ export default function About() {
             <br />
             <span className="text-[#a0a0a0]">actually work.</span>
           </h2>
-          <p className="text-[#a0a0a0] text-base leading-relaxed">
-            {personal.bio}
-          </p>
           <p className="text-[#a0a0a0] text-base leading-relaxed mt-4">
             I focus on writing clean, maintainable code and I enjoy working
             across the full stack from designing APIs to polishing user
