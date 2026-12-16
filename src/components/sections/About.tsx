@@ -1,5 +1,4 @@
 import SectionLabel from '../ui/SectionLabel'
-import { personal } from '../../data/personal'
 
 const highlights = [
   { value: '6+', label: 'Months Industry Experience' },
