@@ -60,5 +60,16 @@ One of the most rewarding parts of this journey was working together as a team, 
     githubUrl: 'https://github.com/Janith-Navoda/unieats', // null to hide the button
     featured: true,
   },
+  {
+    id: 'project-3',                    // used in the URL: /projects/project-1
+    title: 'TenseLab',
+    shortDescription: 'An AI-powered web app for practising English grammar. Learners work through three kinds of exercises, get instant grammar feedback, and can practise in short scripted conversations.',
+    longDescription: 'TenseLab is a web-based application designed to improve English grammar learning by providing interactive exercises and instant feedback.',
+    image: '/images/project-3/project-3-a1.png',                        // null shows "No preview". See below for real images.
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],        // shown as badges
+    liveUrl: 'https://tenselab.pages.dev/',       // null to hide the button
+    githubUrl: 'https://github.com/Janith-Navoda/English-Learning-Web-Application', // null to hide the button
+    featured: true,
+  },
 
 ]
