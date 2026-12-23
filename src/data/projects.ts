@@ -60,16 +60,88 @@ One of the most rewarding parts of this journey was working together as a team, 
     githubUrl: 'https://github.com/Janith-Navoda/unieats', // null to hide the button
     featured: true,
   },
-  {
-    id: 'project-3',                    // used in the URL: /projects/project-1
-    title: 'TenseLab',
-    shortDescription: 'An AI-powered web app for practising English grammar.',
-    longDescription: 'TenseLab is a web-based application designed to improve English grammar learning by providing interactive exercises and instant feedback.',
-    image: '/images/project-3/project-3-a1.webp',                        // null shows "No preview". See below for real images.
-    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],        // shown as badges
-    liveUrl: 'https://tenselab.pages.dev/',       // null to hide the button
-    githubUrl: 'https://github.com/Janith-Navoda/English-Learning-Web-Application', // null to hide the button
-    featured: true,
-  },
+  
+{
+  id: 'project-3',
+  title: 'TenseLab',
+
+  shortDescription:
+    'An AI-powered web app for practising English grammar.',
+
+  longDescription: `# TenseLab
+
+An AI-powered web app for practising English grammar. Learners work through three kinds of exercises, get instant grammar feedback, and can practise in short scripted conversations.
+
+**Live demo:** https://tenselab.pages.dev/ (the free backend sleeps when idle, so the first load can take up to a minute).
+
+## Features
+
+- **Word Arrangement:** Tap shuffled words into a correct sentence. Several correct orders are accepted.
+- **Fill in the Blanks:** Choose the missing word from options, or type it.
+- **Scenario Practice:** Pick a scenario (phone call, travel, job interview) and answer a 10 to 20 turn conversation that mixes both exercise types.
+- **Grammar feedback:** Every answer shows the tense or grammar point, the word-order pattern, a short rule and, when wrong, what the mistake was.
+- **Three difficulty levels** and a "Report a problem" button on questions and conversations.
+- **Responsive, minimal UI** with light and dark themes that follow the device.
+
+## How it works
+
+### Answer checking
+
+Accuracy comes first, so the AI is used only when code cannot decide:
+
+1. Normalise the answer (case, punctuation, spacing).
+2. Compare it with the stored correct answers and accepted alternatives.
+3. If it doesn't match and could still be valid (for example a different word order or a typed word that isn't listed), ask Gemini for a structured JSON verdict, validated with Pydantic: \`correct\`, \`incorrect\`, \`changed_meaning\` (grammatical but a different meaning) or \`needs_review\` when the model isn't sure.
+4. Evaluation always happens on the server. The browser never receives the accepted answers.
+
+### Question generation
+
+Exercises and conversations are generated ahead of time in batches, not while a learner waits:
+
+1. Gemini generates a batch with a strict JSON schema.
+2. Code checks the structure (length, option count, one correct option, consistent words).
+3. A second AI call reviews grammar, labels and, for fill in the blanks, that no wrong option also fits.
+4. Only approved items are saved. Duplicates are skipped.
+5. When a learner's unseen items run low, a background refill generates more, within configurable limits and cooldowns.
+6. An item reported three times is hidden automatically.
+
+### Reliability and protection
+
+- API keys stay on the server; CORS only allows the configured site.
+- Per-visitor rate limits, plus a global cap on live AI calls. If the cap is reached or Gemini is unavailable, checking falls back to "needs review" and the app keeps working.
+- Batch jobs retry busy-server errors and can switch to a backup model.
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy, Alembic |
+| Database | PostgreSQL on Supabase |
+| AI | Google Gemini (structured JSON output) |
+| Testing | Pytest, Vitest, Testing Library |
+| Hosting | Cloudflare Pages (frontend), Render (backend), Supabase (database), all on free tiers |
+
+The backend is a modular monolith: exercise serving and checking, scenarios, generation, automatic checks, AI access, rate limiting and models are separate modules. AI calls go through one helper and an evaluator interface, so another provider could be added without rewriting the app.`,
+
+  image: '/images/project-3/project-3-a1.webp',
+
+  tools: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS',
+    'Python',
+    'FastAPI',
+    'PostgreSQL'
+  ],
+
+  liveUrl: 'https://tenselab.pages.dev/',
+
+  githubUrl:
+    'https://github.com/Janith-Navoda/English-Learning-Web-Application',
+
+  featured: true,
+},
 
 ]
